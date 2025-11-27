@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models - APEX Motors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .models-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .model-card {
+            background: #1e293b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .model-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.2);
+        }
+
+        .model-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .model-content {
+            padding: 1.5rem;
+        }
+
+        .model-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .model-content h3 {
+            color: var(--accent-color);
+        }
+
+        .model-specs {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            opacity: 0.7;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .model-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .model-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .model-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .model-btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .model-btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .model-btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .model-btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .models-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar (sama seperti index.html) -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">Tentang</a></li>
+                <li><a href="index.html#features" class="nav-link">Keunggulan</a></li>
+                <li><a href="index.html#gallery" class="nav-link">Galeri</a></li>
+                <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+                <li><a href="models.html" class="nav-link">Model</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="cta-btn">Book Test Drive</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Models Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Koleksi Model Kami</h2>
+                <p>Jelajahi koleksi lengkap kendaraan premium APEX Motors</p>
+            </div>
+
+            <div class="models-container">
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Sports Edition" class="model-image">
+                    <div class="model-content">
+                        <h3>Sports Edition 2024</h3>
+                        <p class="model-specs">
+                            • Engine: 3.5L Turbo<br>
+                            • Power: 450 HP<br>
+                            • 0-100: 3.8s<br>
+                            • Top Speed: 320 km/h
+                        </p>
+                        <div class="model-price">Rp 2.5 M</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Urban Explorer" class="model-image">
+                    <div class="model-content">
+                        <h3>Urban Explorer</h3>
+                        <p class="model-specs">
+                            • Engine: 2.0L Hybrid<br>
+                            • Power: 280 HP<br>
+                            • Fuel: Hybrid<br>
+                            • Comfort: 7-Seater
+                        </p>
+                        <div class="model-price">Rp 1.8 M</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Executive Class" class="model-image">
+                    <div class="model-content">
+                        <h3>Executive Class</h3>
+                        <p class="model-specs">
+                            • Engine: 2.8L Twin-Turbo<br>
+                            • Power: 380 HP<br>
+                            • Features: Full Luxury<br>
+                            • Comfort: Premium Leather
+                        </p>
+                        <div class="model-price">Rp 1.9 M</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Future Drive" class="model-image">
+                    <div class="model-content">
+                        <h3>Future Drive</h3>
+                        <p class="model-specs">
+                            • Motor: Electric 300kW<br>
+                            • Range: 500+ km<br>
+                            • Charge: 30 min (80%)<br>
+                            • Tech: AI Smart Drive
+                        </p>
+                        <div class="model-price">Rp 1.6 M</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Heritage Classic" class="model-image">
+                    <div class="model-content">
+                        <h3>Heritage Classic</h3>
+                        <p class="model-specs">
+                            • Engine: 3.2L V8<br>
+                            • Power: 420 HP<br>
+                            • Style: Convertible<br>
+                            • Heritage: Limited Edition
+                        </p>
+                        <div class="model-price">Rp 2.3 M</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <img src="/placeholder.svg?height=250&width=280" alt="Smart Compact" class="model-image">
+                    <div class="model-content">
+                        <h3>Smart Compact</h3>
+                        <p class="model-specs">
+                            • Engine: 1.6L Turbo<br>
+                            • Power: 200 HP<br>
+                            • Efficient: Eco Mode<br>
+                            • Urban: Perfect Fit
+                        </p>
+                        <div class="model-price">Rp 800 JT</div>
+                        <div class="model-buttons">
+                            <button class="model-btn model-btn-primary">Detail</button>
+                            <button class="model-btn model-btn-secondary">Test Drive</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>APEX Motors</h4>
+                    <p>Dealership mobil premium dengan standar kualitas internasional.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="index.html#about">Tentang</a></li>
+                        <li><a href="index.html#features">Keunggulan</a></li>
+                        <li><a href="index.html#gallery">Galeri</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="index.html#contact">Konsultasi</a></li>
+                        <li><a href="#">Service Center</a></li>
+                        <li><a href="#">Financing Options</a></li>
+                        <li><a href="#">Trade-In</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-btn">Facebook</a>
+                        <a href="#" class="social-btn">Instagram</a>
+                        <a href="#" class="social-btn">Twitter</a>
+                        <a href="#" class="social-btn">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 APEX Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

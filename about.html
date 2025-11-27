@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - APEX Motors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0f3a7d 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-mode .team-member {
+            background: #1e293b;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .team-info h3 {
+            color: var(--accent-color);
+        }
+
+        .team-role {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 55%;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .timeline-content {
+            background: #1e293b;
+        }
+
+        .timeline-year {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                margin-left: 0 !important;
+                padding-left: 60px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+
+            .about-hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">Tentang</a></li>
+                <li><a href="index.html#features" class="nav-link">Keunggulan</a></li>
+                <li><a href="index.html#gallery" class="nav-link">Galeri</a></li>
+                <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+                <li><a href="models.html" class="nav-link">Model</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="cta-btn">Book Test Drive</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>Tentang APEX Motors</h1>
+            <p>Perjalanan kami menuju keunggulan automotive</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Misi & Visi Kami</h2>
+                    <h3 style="margin-top: 1.5rem; color: var(--secondary-color);">Misi</h3>
+                    <p>Menyediakan kendaraan premium berkualitas tinggi dengan layanan pelanggan terbaik, membangun kepercayaan jangka panjang dengan setiap pelanggan kami.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: var(--secondary-color);">Visi</h3>
+                    <p>Menjadi dealership automotive terdepan di Asia Tenggara yang dikenal dengan inovasi, kualitas, dan dedikasi kepada kepuasan pelanggan.</p>
+
+                    <h3 style="margin-top: 1.5rem; color: var(--secondary-color);">Nilai Inti</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin: 0.5rem 0;">✓ Integritas - Transparansi dalam setiap transaksi</li>
+                        <li style="margin: 0.5rem 0;">✓ Kualitas - Standar tertinggi dalam setiap produk</li>
+                        <li style="margin: 0.5rem 0;">✓ Inovasi - Terus berkembang dengan teknologi terbaru</li>
+                        <li style="margin: 0.5rem 0;">✓ Kepuasan Pelanggan - Prioritas utama kami</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="/placeholder.svg?height=350&width=500" alt="Showroom APEX" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sejarah APEX Motors</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2000</div>
+                        <p>Didirikan sebagai showroom kecil dengan 5 karyawan dan visi besar.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2008</div>
+                        <p>Ekspansi pertama ke 3 kota besar, meraih sertifikasi internasional.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <p>Menjadi distributor resmi 5 brand otomotif premium dunia.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <p>Membuka service center modern dan program financing digital.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <p>Meraih penghargaan "Best Dealership in Southeast Asia".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%); padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tim Manajemen Kami</h2>
+                <p>Profesional berpengalaman siap melayani Anda</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="/placeholder.svg?height=250&width=250" alt="CEO" class="team-image">
+                    <div class="team-info">
+                        <h3>Budi Santoso</h3>
+                        <p class="team-role">Chief Executive Officer</p>
+                        <p>25+ tahun pengalaman dalam industri otomotif</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="/placeholder.svg?height=250&width=250" alt="Sales Manager" class="team-image">
+                    <div class="team-info">
+                        <h3>Siti Rahayu</h3>
+                        <p class="team-role">Sales Director</p>
+                        <p>Spesialis customer relationship management</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="/placeholder.svg?height=250&width=250" alt="Service Manager" class="team-image">
+                    <div class="team-info">
+                        <h3>Ahmad Wijaya</h3>
+                        <p class="team-role">Service Manager</p>
+                        <p>Teknisi bersertifikat dengan pengalaman 20 tahun</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="/placeholder.svg?height=250&width=250" alt="Finance Manager" class="team-image">
+                    <div class="team-info">
+                        <h3>Rini Kusuma</h3>
+                        <p class="team-role">Finance Director</p>
+                        <p>Ahli pembiayaan otomotif dan investasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>APEX Motors</h4>
+                    <p>Dealership mobil premium dengan standar kualitas internasional.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="index.html#about">Tentang</a></li>
+                        <li><a href="index.html#features">Keunggulan</a></li>
+                        <li><a href="index.html#gallery">Galeri</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="index.html#contact">Konsultasi</a></li>
+                        <li><a href="#">Service Center</a></li>
+                        <li><a href="#">Financing Options</a></li>
+                        <li><a href="#">Trade-In</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-btn">Facebook</a>
+                        <a href="#" class="social-btn">Instagram</a>
+                        <a href="#" class="social-btn">Twitter</a>
+                        <a href="#" class="social-btn">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 APEX Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

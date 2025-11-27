@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade-In Assessment - APEX Motors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tradein-page {
+            padding: 2rem;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .tradein-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            grid-column: 1 / -1;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .btn-submit {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .success-message {
+            background: #c8e6c9;
+            color: #2e7d32;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+                <li><a href="trade-in.html" class="nav-link">Trade-In</a></li>
+                <li><button class="nav-link" onclick="logout()" style="background: none; border: none; cursor: pointer; color: #d4af37;">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="tradein-page">
+        <div class="tradein-container">
+            <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 2rem;">Form Jual Mobil (Trade-In)</h2>
+
+            <div class="success-message" id="successMsg">
+                Data kendaraan Anda telah tersimpan. Tim kami akan menghubungi Anda segera!
+            </div>
+
+            <form id="tradeinForm" class="form-grid" onsubmit="submitTradein(event)">
+                <div class="form-group">
+                    <label for="ownerName">Nama Pemilik</label>
+                    <input type="text" id="ownerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerPhone">Nomor Telepon</label>
+                    <input type="tel" id="ownerPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerEmail">Email</label>
+                    <input type="email" id="ownerEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carBrand">Merek Kendaraan</label>
+                    <select id="carBrand" required>
+                        <option value="">-- Pilih Merek --</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Honda">Honda</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Mercedes">Mercedes-Benz</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Lexus">Lexus</option>
+                        <option value="Other">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="carModel">Model</label>
+                    <input type="text" id="carModel" placeholder="Contoh: Camry, Civic" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carYear">Tahun Produksi</label>
+                    <input type="number" id="carYear" placeholder="2020" min="1990" max="2024" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carMileage">Kilometer</label>
+                    <input type="number" id="carMileage" placeholder="50000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="carCondition">Kondisi Kendaraan</label>
+                    <select id="carCondition" required>
+                        <option value="">-- Pilih Kondisi --</option>
+                        <option value="excellent">Sangat Baik</option>
+                        <option value="good">Baik</option>
+                        <option value="fair">Cukup</option>
+                        <option value="poor">Kurang Baik</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="carColor">Warna</label>
+                    <input type="text" id="carColor" placeholder="Hitam, Putih, dll" required>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="carDescription">Deskripsi Tambahan</label>
+                    <textarea id="carDescription" placeholder="Jelaskan kondisi kendaraan, kerusakan, atau keunggulan khusus..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Data Kendaraan</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            if (!localStorage.getItem('isLoggedIn')) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('apexUser');
+            window.location.href = 'login.html';
+        }
+
+        function submitTradein(e) {
+            e.preventDefault();
+
+            const tradeinData = {
+                owner: {
+                    name: document.getElementById('ownerName').value,
+                    phone: document.getElementById('ownerPhone').value,
+                    email: document.getElementById('ownerEmail').value
+                },
+                car: {
+                    brand: document.getElementById('carBrand').value,
+                    model: document.getElementById('carModel').value,
+                    year: document.getElementById('carYear').value,
+                    mileage: document.getElementById('carMileage').value,
+                    condition: document.getElementById('carCondition').value,
+                    color: document.getElementById('carColor').value,
+                    description: document.getElementById('carDescription').value
+                },
+                submittedAt: new Date().toLocaleString()
+            };
+
+            // Save to localStorage
+            let allTradeins = JSON.parse(localStorage.getItem('tradeins') || '[]');
+            allTradeins.push(tradeinData);
+            localStorage.setItem('tradeins', JSON.stringify(allTradeins));
+
+            // Show success message
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('tradeinForm').reset();
+
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 5000);
+        }
+
+        checkLogin();
+    </script>
+</body>
+</html>

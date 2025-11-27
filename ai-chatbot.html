@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendation Chatbot - APEX Motors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .chatbot-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .chat-sidebar {
+            flex: 0.3;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-right: 2px solid var(--secondary-color);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        body.dark-mode .chat-main {
+            background: #0f172a;
+        }
+
+        .chat-history-title {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .chat-history-item {
+            padding: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .chat-history-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-left-color: var(--secondary-color);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .message.ai .message-bubble {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(201, 169, 97, 0.1));
+            border: 1px solid var(--secondary-color);
+            color: var(--text-light);
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: #1a1a1a;
+        }
+
+        .message-icon {
+            font-size: 1.5rem;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 2px solid var(--border-color);
+            background: white;
+        }
+
+        body.dark-mode .chat-input-area {
+            background: #1e1e1e;
+        }
+
+        .chat-input-form {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        body.dark-mode .chat-input {
+            background: #2d2d2d;
+            color: white;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: #1a1a1a;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-container {
+                flex-direction: column-reverse;
+            }
+
+            .chat-sidebar {
+                flex: 0;
+                display: none;
+            }
+
+            .message-bubble {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><button onclick="logout()" class="nav-link logout-btn">Logout</button></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chatbot-container">
+        <div class="chat-sidebar">
+            <div class="chat-history-title">Chat History</div>
+            <div id="chatHistory"></div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-icon">🤖</div>
+                    <div class="message-bubble">Halo! Saya adalah AI Assistant APEX Motors. Saya siap membantu Anda menemukan mobil impian. Apa yang Anda cari hari ini?</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form class="chat-input-form" id="chatForm">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ketik pesan Anda..." autocomplete="off">
+                    <button type="submit" class="send-btn">📤</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkLoginStatus() {
+            if (!localStorage.getItem("isLoggedIn")) {
+                window.location.href = "login.html"
+            }
+        }
+        checkLoginStatus()
+
+        const aiResponses = {
+            budget: "Kami memiliki berbagai pilihan sesuai budget Anda. Budget berapa yang Anda targetkan? (Contoh: 1 juta, 2.5 miliar, 3 miliar)",
+            suv: "SUV adalah pilihan bagus untuk keluarga. Kami merekomendasikan BMW X7 M atau Lamborghini Urus untuk performa maksimal.",
+            sedan: "Sedan premium adalah simbol kemewahan. Mercedes-Benz S-Class dan Tesla Model S Plaid adalah pilihan terbaik.",
+            electric: "Kendaraan elektrik adalah masa depan! Kami punya Tesla Model S Plaid dan Audi RS E-Tron GT dengan teknologi terdepan.",
+            sports: "Penggemar performa? Porsche 911 Turbo dengan akselerasi 2.8 detik adalah pilihan sempurna!",
+            harga: "Harga berkisar dari Rp 1,8 M hingga Rp 3,5 M tergantung model dan spesifikasi yang Anda inginkan.",
+            default: "Terima kasih atas pertanyaannya. Apakah Anda ingin tahu lebih lanjut tentang model tertentu, harga, atau fitur khusus?"
+        }
+
+        function getAIResponse(userMessage) {
+            const message = userMessage.toLowerCase()
+
+            if (message.includes("budget") || message.includes("harga") || message.includes("berapa")) return aiResponses.harga
+            if (message.includes("suv")) return aiResponses.suv
+            if (message.includes("sedan")) return aiResponses.sedan
+            if (message.includes("elektrik") || message.includes("electric")) return aiResponses.electric
+            if (message.includes("sports") || message.includes("sporty")) return aiResponses.sports
+            if (message.includes("budget")) return aiResponses.budget
+
+            return aiResponses.default
+        }
+
+        const chatForm = document.getElementById("chatForm")
+        const chatInput = document.getElementById("chatInput")
+        const chatMessages = document.getElementById("chatMessages")
+
+        chatForm.addEventListener("submit", (e) => {
+            e.preventDefault()
+            const userMessage = chatInput.value.trim()
+            if (!userMessage) return
+
+            // Add user message
+            const userDiv = document.createElement("div")
+            userDiv.className = "message user"
+            userDiv.innerHTML = `
+                <div class="message-bubble">${userMessage}</div>
+                <div class="message-icon">👤</div>
+            `
+            chatMessages.appendChild(userDiv)
+
+            // Simulate AI response delay
+            setTimeout(() => {
+                const aiMessage = getAIResponse(userMessage)
+                const aiDiv = document.createElement("div")
+                aiDiv.className = "message ai"
+                aiDiv.innerHTML = `
+                    <div class="message-icon">🤖</div>
+                    <div class="message-bubble">${aiMessage}</div>
+                `
+                chatMessages.appendChild(aiDiv)
+                chatMessages.scrollTop = chatMessages.scrollHeight
+            }, 500)
+
+            chatInput.value = ""
+            chatMessages.scrollTop = chatMessages.scrollHeight
+        })
+
+        // Dark mode
+        const themeToggle = document.getElementById("themeToggle")
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode")
+            themeToggle.textContent = "☀️"
+        }
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode")
+            const isDark = document.body.classList.contains("dark-mode")
+            themeToggle.textContent = isDark ? "☀️" : "🌙"
+            localStorage.setItem("theme", isDark ? "dark" : "light")
+        })
+
+        function logout() {
+            localStorage.removeItem("isLoggedIn")
+            window.location.href = "login.html"
+        }
+    </script>
+</body>
+</html>

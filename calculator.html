@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Calculator - APEX Motors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .calculator-page {
+            padding: 2rem;
+        }
+
+        .calculator-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .calc-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calc-title h2 {
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .calc-tab {
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .calc-tab.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        .calc-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .btn-calculate {
+            padding: 1rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-calculate:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="calculator.html" class="nav-link">Calculator</a></li>
+                <li><a href="trade-in.html" class="nav-link">Trade-In</a></li>
+                <li><button class="nav-link" onclick="logout()" style="background: none; border: none; cursor: pointer; color: #d4af37;">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="calculator-page">
+        <div class="calculator-container">
+            <div class="calc-title">
+                <h2>Financial Calculator</h2>
+                <p>Simulasi Pembiayaan Kendaraan</p>
+            </div>
+
+            <div class="calc-tabs">
+                <button class="calc-tab active" onclick="switchTab('credit')">Simulasi Kredit</button>
+                <button class="calc-tab" onclick="switchTab('tax')">Kalkulator Pajak</button>
+            </div>
+
+            <!-- Credit Simulator -->
+            <div id="creditTab" class="calc-form">
+                <div class="form-group">
+                    <label for="carPrice">Harga Mobil (Rp)</label>
+                    <input type="number" id="carPrice" placeholder="500000000" value="500000000">
+                </div>
+
+                <div class="form-group">
+                    <label for="downPayment">Uang Muka (%)</label>
+                    <input type="number" id="downPayment" placeholder="20" value="20" min="0" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="tenor">Tenor (Bulan)</label>
+                    <select id="tenor">
+                        <option value="12">12 Bulan</option>
+                        <option value="24">24 Bulan</option>
+                        <option value="36" selected>36 Bulan</option>
+                        <option value="48">48 Bulan</option>
+                        <option value="60">60 Bulan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interestRate">Bunga Tahunan (%)</label>
+                    <input type="number" id="interestRate" placeholder="8.5" value="8.5" step="0.1">
+                </div>
+
+                <button class="btn-calculate" onclick="calculateCredit()">Hitung Cicilan</button>
+
+                <div id="creditResult" class="result-box" style="display: none;">
+                    <div class="result-label">Cicilan Bulanan</div>
+                    <div class="result-value" id="monthlyPayment">Rp 0</div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Uang Muka</div>
+                            <div class="detail-value" id="dpAmount">Rp 0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Sisa Pinjaman</div>
+                            <div class="detail-value" id="loanAmount">Rp 0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Total Bunga</div>
+                            <div class="detail-value" id="totalInterest">Rp 0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Total Bayar</div>
+                            <div class="detail-value" id="totalPayment">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Calculator -->
+            <div id="taxTab" class="calc-form" style="display: none;">
+                <div class="form-group">
+                    <label for="carPriceTax">Harga Mobil (Rp)</label>
+                    <input type="number" id="carPriceTax" placeholder="500000000" value="500000000">
+                </div>
+
+                <div class="form-group">
+                    <label for="carYear">Tahun Mobil</label>
+                    <input type="number" id="carYear" placeholder="2024" value="2024">
+                </div>
+
+                <button class="btn-calculate" onclick="calculateTax()">Hitung Pajak</button>
+
+                <div id="taxResult" class="result-box" style="display: none;">
+                    <div class="result-label">Total Pajak Tahunan</div>
+                    <div class="result-value" id="totalTax">Rp 0</div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Pajak Kendaraan</div>
+                            <div class="detail-value" id="vehicleTax">Rp 0</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Asuransi (Estimasi)</div>
+                            <div class="detail-value" id="insurance">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            if (!localStorage.getItem('isLoggedIn')) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('apexUser');
+            window.location.href = 'login.html';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (tab === 'credit') {
+                document.getElementById('creditTab').style.display = 'flex';
+                document.getElementById('taxTab').style.display = 'none';
+            } else {
+                document.getElementById('creditTab').style.display = 'none';
+                document.getElementById('taxTab').style.display = 'flex';
+            }
+        }
+
+        function formatCurrency(value) {
+            return 'Rp ' + Math.round(value).toLocaleString('id-ID');
+        }
+
+        function calculateCredit() {
+            const price = parseFloat(document.getElementById('carPrice').value);
+            const dp = parseFloat(document.getElementById('downPayment').value);
+            const tenor = parseInt(document.getElementById('tenor').value);
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+
+            const dpAmount = price * (dp / 100);
+            const loanAmount = price - dpAmount;
+            const monthlyPayment = (loanAmount * rate * Math.pow(1 + rate, tenor)) / (Math.pow(1 + rate, tenor) - 1);
+            const totalPayment = monthlyPayment * tenor;
+            const totalInterest = totalPayment - loanAmount;
+
+            document.getElementById('monthlyPayment').textContent = formatCurrency(monthlyPayment);
+            document.getElementById('dpAmount').textContent = formatCurrency(dpAmount);
+            document.getElementById('loanAmount').textContent = formatCurrency(loanAmount);
+            document.getElementById('totalInterest').textContent = formatCurrency(totalInterest);
+            document.getElementById('totalPayment').textContent = formatCurrency(totalPayment);
+            document.getElementById('creditResult').style.display = 'block';
+        }
+
+        function calculateTax() {
+            const price = parseFloat(document.getElementById('carPriceTax').value);
+            const year = parseInt(document.getElementById('carYear').value);
+
+            // Simplified tax calculation
+            const vehicleTax = price * 0.02; // 2% of car price
+            const insurance = price * 0.025; // 2.5% estimate
+            const totalTax = vehicleTax + insurance;
+
+            document.getElementById('vehicleTax').textContent = formatCurrency(vehicleTax);
+            document.getElementById('insurance').textContent = formatCurrency(insurance);
+            document.getElementById('totalTax').textContent = formatCurrency(totalTax);
+            document.getElementById('taxResult').style.display = 'block';
+        }
+
+        checkLogin();
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Motors - Premium Car Dealership</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">APEX Motors</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#models" class="nav-link">Models</a></li>
+                <li><a href="#features" class="nav-link">Fitur</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+                
+                <!-- Added Advanced Features Dropdown Menu -->
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" id="advancedToggle">Advanced Features ▼</a>
+                    <div class="dropdown-menu" id="advancedDropdown">
+                        <a href="showroom-3d.html" class="dropdown-item">
+                            <span class="dropdown-icon">🎨</span> Virtual Showroom 3D
+                        </a>
+                        <a href="voice-search.html" class="dropdown-item">
+                            <span class="dropdown-icon">🎤</span> Voice Search
+                        </a>
+                        <a href="ai-chatbot.html" class="dropdown-item">
+                            <span class="dropdown-icon">🤖</span> AI Recommendation
+                        </a>
+                        <a href="negotiation-bot.html" class="dropdown-item">
+                            <span class="dropdown-icon">💬</span> Smart Negotiation
+                        </a>
+                        <a href="calculator.html" class="dropdown-item">
+                            <span class="dropdown-icon">💰</span> Finance Calculator
+                        </a>
+                        <a href="trade-in.html" class="dropdown-item">
+                            <span class="dropdown-icon">🔄</span> Trade-In Assessment
+                        </a>
+                    </div>
+                </li>
+                
+                <li><button onclick="logout()" class="nav-link logout-btn">Logout</button></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="cta-btn">Book Test Drive</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Drives That Define You</h1>
+            <p class="hero-subtitle">Experience the pinnacle of automotive luxury and performance</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="exploreBtn">Jelajahi Model</button>
+                <button class="btn btn-secondary" id="contactBtn">Hubungi Kami</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="/placeholder.svg?height=400&width=600" alt="Premium luxury sports car" class="car-image">
+        </div>
+    </section>
+
+    <!-- Models/Gallery Section - CHANGED: Full car gallery grid -->
+    <section class="models" id="models">
+        <div class="container">
+            <div class="section-header">
+                <h2>Koleksi Mobil Premium Kami</h2>
+                <p>Pilih dari berbagai model mewah dengan spesifikasi terbaik</p>
+            </div>
+            
+            <div class="models-grid" id="modelsGrid">
+                <!-- Models will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Modal Detail - CHANGED: Modal untuk detail mobil -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalCarImage" src="/placeholder.svg" alt="Car">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalCarName"></h2>
+                    <p id="modalCarType"></p>
+                    <div class="modal-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Harga</span>
+                            <span class="spec-value" id="modalCarPrice"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Engine</span>
+                            <span class="spec-value" id="modalCarEngine"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">0-100 km/h</span>
+                            <span class="spec-value" id="modalCarAccel"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Top Speed</span>
+                            <span class="spec-value" id="modalCarSpeed"></span>
+                        </div>
+                    </div>
+                    <div class="modal-features">
+                        <h3>Fitur Unggulan:</h3>
+                        <ul id="modalCarFeatures"></ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="testDrive()">Book Test Drive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Features Section - CHANGED: Added advanced features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fitur Advanced Kami</h2>
+                <p>Teknologi terdepan untuk pengalaman berbelanja kendaraan yang lebih baik</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" onclick="openFeature('showroom')">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Virtual Showroom 3D</h3>
+                    <p>Lihat mobil dalam 3D interaktif dari berbagai sudut pandang</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+
+                <div class="feature-card" onclick="openFeature('voice')">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Voice Search</h3>
+                    <p>Cari mobil hanya dengan suara Anda, mudah dan cepat</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+
+                <div class="feature-card" onclick="openFeature('ai')">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Recommendation</h3>
+                    <p>Dapatkan rekomendasi mobil berdasarkan preferensi Anda</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+
+                <div class="feature-card" onclick="openFeature('negotiation')">
+                    <div class="feature-icon">💬</div>
+                    <h3>Smart Negotiation Bot</h3>
+                    <p>Negosiasikan harga dengan chatbot AI kami 24/7</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+
+                <div class="feature-card" onclick="openFeature('financing')">
+                    <div class="feature-icon">💰</div>
+                    <h3>Financing Calculator</h3>
+                    <p>Hitung cicilan dan simulasi pembiayaan dengan akurat</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+
+                <div class="feature-card" onclick="openFeature('comparison')">
+                    <div class="feature-icon">📊</div>
+                    <h3>Model Comparison</h3>
+                    <p>Bandingkan spesifikasi dan harga berbagai model mobil</p>
+                    <span class="feature-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Details Modal -->
+    <div class="feature-modal" id="featureModal">
+        <div class="feature-modal-content">
+            <span class="feature-modal-close" onclick="closeFeature()">&times;</span>
+            <div id="featureContent"></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tentang APEX Motors</h2>
+                <p>Kami adalah dealership mobil premium terkemuka dengan komitmen terhadap keunggulan</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Pengalaman 25 Tahun Melayani Pelanggan Setia</h3>
+                    <p>APEX Motors telah menjadi pilihan utama bagi mereka yang menghargai kualitas, performa, dan gaya hidup mewah. Kami menyediakan koleksi kendaraan terbaik dari brand-brand ternama dunia dengan layanan purna jual terbaik.</p>
+                    <ul class="about-list">
+                        <li>✓ Koleksi kendaraan premium terlengkap</li>
+                        <li>✓ Layanan purna jual profesional 24/7</li>
+                        <li>✓ Pembiayaan fleksibel dengan bunga kompetitif</li>
+                        <li>✓ Garansi resmi dari manufacturer</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="/placeholder.svg?height=350&width=500" alt="Showroom APEX Motors" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hubungi Kami</h2>
+                <p>Kirimkan pesan atau hubungi langsung untuk konsultasi</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Sudirman No. 123, Jakarta Pusat 12345</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <h4>Telepon</h4>
+                            <p>+62 21 1234 5678</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@apexmotors.id</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-icon">🕐</span>
+                        <div>
+                            <h4>Jam Operasional</h4>
+                            <p>Senin-Jumat: 09:00 - 18:00<br>Sabtu: 10:00 - 17:00<br>Minggu: Tutup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subjek</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">-- Pilih Subjek --</option>
+                            <option value="inquiry">Pertanyaan Umum</option>
+                            <option value="test-drive">Test Drive</option>
+                            <option value="service">Service Kendaraan</option>
+                            <option value="financing">Pembiayaan</option>
+                        </select>
+                        <span class="error-message" id="subjectError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">Kirim Pesan</button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>APEX Motors</h4>
+                    <p>Dealership mobil premium dengan standar kualitas internasional dan pelayanan terbaik.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#models">Models</a></li>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="calculator.html">Financial Calculator</a></li>
+                        <li><a href="trade-in.html">Trade-In Assessment</a></li>
+                        <li><a href="#contact">Service Center</a></li>
+                        <li><a href="#contact">Financing Options</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-btn">Facebook</a>
+                        <a href="#" class="social-btn">Instagram</a>
+                        <a href="#" class="social-btn">Twitter</a>
+                        <a href="#" class="social-btn">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 APEX Motors. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
